@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: kgitim-portal
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: JWT_SECRET
+        generateValue: true
+      # - key: ALLOWED_DOMAINS      # e.g. kallingaglobalodisha.org  (restrict sign-up to college emails)
+      #   value: kallingaglobalodisha.org
